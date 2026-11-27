@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adept Filmworks</title>
+<meta name="description" content="Adept Filmworks makes promo images and short videos for local businesses in BC's Lower Mainland. See free samples first, then pay what the work is worth.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a screening-room reel. A marquee hero, then the work shown as frames on a contact sheet, then the offer as a three-step slate, then contact. */
+:root {
+  --ink: #101419;          /* screening room dark */
+  --ink-2: #181e26;        /* raised surface */
+  --ink-3: #232b36;        /* frame fill */
+  --line: #2e3845;
+  --paper: #e9e6df;        /* projected light, text */
+  --muted: #9aa3ae;
+  --tungsten: #e3a556;     /* warm key light, accent */
+  --tungsten-dim: #7a5a33;
+  --display: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--ink); color: var(--paper); font: 400 1rem/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+a { color: var(--tungsten); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--tungsten); outline-offset: 3px; border-radius: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.mono { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: .01em; line-height: .95; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(2.4rem, 6vw, 4rem); }
+h3 { font-size: 1.6rem; font-weight: 600; }
+p { margin: 0; max-width: 62ch; }
+
+/* Nav */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ink); }
+header.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--ink) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+header.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.brand { font-family: var(--display); font-weight: 800; font-size: 1.35rem; letter-spacing: .04em; text-transform: uppercase; color: var(--paper); text-decoration: none; }
+.brand span { color: var(--tungsten); }
+nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+nav a { color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 500; }
+nav a:hover { color: var(--paper); }
+@media (max-width: 640px) { nav ul { gap: 14px; } nav li.opt { display: none; } }
+
+/* Hero */
+.hero { padding-block: clamp(56px, 10vw, 112px) clamp(40px, 7vw, 80px); position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; inset: -20% -10% auto auto; width: 60vw; height: 60vw; max-width: 760px; max-height: 760px; background: radial-gradient(circle, color-mix(in srgb, var(--tungsten) 22%, transparent), transparent 62%); pointer-events: none; }
+.hero .wrap { position: relative; z-index: 1; display: grid; gap: 28px; }
+.slate { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.hero h1 { font-size: clamp(3.4rem, 12vw, 8.5rem); }
+.hero h1 em { font-style: normal; color: var(--tungsten); }
+.hero .lede { font-size: clamp(1.05rem, 2vw, 1.25rem); color: var(--paper); opacity: .88; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; font: 600 .95rem var(--body); border-radius: 2px; text-decoration: none; cursor: pointer; border: 1px solid var(--tungsten); }
+.btn.primary { background: var(--tungsten); color: var(--ink); }
+.btn.primary:hover { background: color-mix(in srgb, var(--tungsten) 85%, white); }
+.btn.ghost { background: transparent; color: var(--paper); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--muted); }
+
+/* Sections */
+section.block { padding-block: clamp(56px, 8vw, 96px); border-top: 1px solid var(--line); }
+.head { display: grid; gap: 14px; margin-bottom: 36px; }
+
+/* Contact sheet */
+.tabs { display: flex; gap: 6px; margin-bottom: 22px; flex-wrap: wrap; }
+.tab { font: 500 .8rem var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 8px 14px; background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 2px; cursor: pointer; }
+.tab[aria-selected="true"] { color: var(--ink); background: var(--paper); border-color: var(--paper); }
+.sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+.frame { margin: 0; display: grid; gap: 10px; min-width: 0; }
+.shot { position: relative; aspect-ratio: 4 / 3; max-width: 100%; background: var(--ink-3); border: 1px solid var(--line); overflow: hidden; display: grid; place-items: center; }
+.shot.v916 { aspect-ratio: 9 / 16; }
+.shot.v169 { aspect-ratio: 16 / 9; }
+.shot img, .shot video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.shot .ph { position: absolute; inset: 0; background:
+  radial-gradient(120% 80% at 30% 20%, color-mix(in srgb, var(--hue) 40%, transparent), transparent 60%),
+  linear-gradient(160deg, var(--ink-3), var(--ink-2)); }
+.shot .ph::before, .shot .ph::after { content: ""; position: absolute; width: 14px; height: 14px; border: 1.5px solid color-mix(in srgb, var(--paper) 45%, transparent); }
+.shot .ph::before { top: 10px; left: 10px; border-right: 0; border-bottom: 0; }
+.shot .ph::after { bottom: 10px; right: 10px; border-left: 0; border-top: 0; }
+.shot .tag { position: relative; font: 500 .7rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--paper); background: color-mix(in srgb, var(--ink) 70%, transparent); padding: 6px 10px; border: 1px solid var(--line); }
+.shot .tc { position: absolute; left: 10px; bottom: 8px; font: 400 .68rem var(--mono); color: color-mix(in srgb, var(--paper) 70%, transparent); font-variant-numeric: tabular-nums; }
+.shot .play { position: absolute; width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--paper) 60%, transparent); display: grid; place-items: center; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.shot .play::before { content: ""; border-left: 14px solid var(--paper); border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-left: 4px; }
+.shot.has-play .tag { margin-top: 110px; }
+figcaption { display: grid; gap: 2px; }
+figcaption strong { font-weight: 600; }
+figcaption span { color: var(--muted); font-size: .9rem; }
+.video-sheet { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); align-items: start; }
+
+/* Packages */
+.pkgs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 44px; }
+.pkg { background: var(--ink-2); border: 1px solid var(--line); padding: 24px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.pkg ul { margin: 0; padding-left: 18px; color: var(--muted); display: grid; gap: 4px; }
+.pkg .for { color: var(--tungsten); }
+
+/* Offer slate */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border: 1px solid var(--line); }
+.step { padding: 28px 24px; display: grid; gap: 12px; align-content: start; border-right: 1px solid var(--line); min-width: 0; }
+.step:last-child { border-right: 0; }
+@media (max-width: 820px) { .step { border-right: 0; border-bottom: 1px solid var(--line); } .step:last-child { border-bottom: 0; } }
+.step .num { font-family: var(--display); font-size: 3rem; font-weight: 800; color: var(--tungsten); line-height: 1; }
+.price-note { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: baseline; }
+.price-note b { font-family: var(--display); font-size: 2.2rem; font-weight: 800; color: var(--paper); }
+
+/* About */
+.about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: start; }
+@media (max-width: 820px) { .about { grid-template-columns: 1fr; gap: 32px; } }
+.about .copy { display: grid; gap: 16px; min-width: 0; }
+.facts { display: grid; gap: 0; border-top: 1px solid var(--line); margin: 0; }
+.facts div { display: grid; grid-template-columns: 9rem 1fr; gap: 12px; padding-block: 12px; border-bottom: 1px solid var(--line); }
+.facts dt { margin: 0; }
+.facts dd { margin: 0; min-width: 0; }
+
+/* Contact */
+.contact { display: grid; gap: 22px; }
+.email-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.email { font-family: var(--display); font-weight: 600; font-size: clamp(1.6rem, 5vw, 2.8rem); color: var(--paper); text-decoration: none; word-break: break-all; user-select: all; }
+.email:hover { color: var(--tungsten); }
+.copy-btn { font: 500 .8rem var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.ask { color: var(--muted); }
+.ask li { margin-bottom: 4px; }
+
+/* Korri */
+.korri { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: start; }
+@media (max-width: 820px) { .korri { grid-template-columns: 1fr; gap: 28px; } }
+.korri .copy { display: grid; gap: 16px; min-width: 0; }
+.korri h2 .series { color: var(--tungsten); }
+.episodes { display: grid; gap: 0; border-top: 1px solid var(--line); margin: 0; padding: 0; list-style: none; }
+.episodes li { display: grid; grid-template-columns: 4.5rem 1fr auto; gap: 12px; align-items: baseline; padding-block: 12px; border-bottom: 1px solid var(--line); }
+.episodes li strong { font-weight: 600; }
+
+footer { border-top: 1px solid var(--line); padding-block: 28px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Adept <span>Filmworks</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li class="opt"><a href="#offer">How it works</a></li>
+        <li><a href="#korri">Korri</a></li>
+        <li class="opt"><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="slate mono">
+        <span>Prod. Adept Filmworks</span>
+        <span>Loc. Lower Mainland, BC</span>
+        <span>Images &amp; short video</span>
+        <span>Home of the Korri micro series</span>
+      </div>
+      <h1>Your business,<br>shot like a <em>feature</em>.</h1>
+      <p class="lede">We make promo images and short videos for local businesses: realtors, bakeries, coffee shops and gyms. You see free samples first. If you like the video, you pay what it is worth to you.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#contact">Ask for free samples</a>
+        <a class="btn ghost" href="#work">See the work</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="work">
+    <div class="wrap">
+      <div class="head">
+        <span class="mono">Contact sheet</span>
+        <h2>The work</h2>
+        <p>Sample sets for the kinds of businesses we work with. New pieces are added as projects finish.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Portfolio">
+        <button class="tab" role="tab" id="tab-images" aria-selected="true" aria-controls="panel-images">Image packages</button>
+        <button class="tab" role="tab" id="tab-video" aria-selected="false" aria-controls="panel-video">Video packages</button>
+      </div>
+
+      <div id="panel-images" role="tabpanel" aria-labelledby="tab-images">
+        <div class="sheet">
+          <figure class="frame"><div class="shot" style="--hue:#c98b4a"><div class="ph"></div><span class="tag">Sample coming soon</span><span class="tc">A-01 · 4:3</span></div>
+            <figcaption><strong>Listing hero shot</strong><span>Real estate · twilight exterior</span></figcaption></figure>
+          <figure class="frame"><div class="shot" style="--hue:#8fa7c4"><div class="ph"></div><span class="tag">Sample coming soon</span><span class="tc">A-02 · 4:3</span></div>
+            <figcaption><strong>Staged living room</strong><span>Real estate · interior</span></figcaption></figure>
+          <figure class="frame"><div class="shot" style="--hue:#d8a46a"><div class="ph"></div><span class="tag">Sample coming soon</span><span class="tc">B-01 · 4:3</span></div>
+            <figcaption><strong>Morning bake</strong><span>Bakery · product and counter</span></figcaption></figure>
+          <figure class="frame"><div class="shot" style="--hue:#9c6b4b"><div class="ph"></div><span class="tag">Sample coming soon</span><span class="tc">C-01 · 4:3</span></div>
+            <figcaption><strong>Pour-over close-up</strong><span>Coffee shop · menu feature</span></figcaption></figure>
+          <figure class="frame"><div class="shot" style="--hue:#6f9a8a"><div class="ph"></div><span class="tag">Sample coming soon</span><span class="tc">F-01 · 4:3</span></div>
+            <figcaption><strong>Training floor</strong><span>Fitness centre · space and class</span></figcaption></figure>
+          <figure class="frame"><div class="shot" style="--hue:#b58ba6"><div class="ph"></div><span class="tag">Sample coming soon</span><span class="tc">B-02 · 4:3</span></div>
+            <figcaption><strong>Seasonal window</strong><span>Bakery · holiday campaign</span></figcaption></figure>
+          <figure class="frame"><div class="shot" style="--hue:#a88f6c"><div class="ph"></div><span class="tag">Sample coming soon</span><span class="tc">A-03 · 4:3</span></div>
+            <figcaption><strong>Neighbourhood aerial</strong><span>Real estate · location and amenities</span></figcaption></figure>
+          <figure class="frame"><div class="shot" style="--hue:#c27c5c"><div class="ph"></div><span class="tag">Sample coming soon</span><span class="tc">C-02 · 4:3</span></div>
+            <figcaption><strong>Window seat</strong><span>Coffee shop · atmosphere</span></figcaption></figure>
+        </div>
+      </div>
+
+      <div id="panel-video" role="tabpanel" aria-labelledby="tab-video" hidden>
+        <div class="sheet video-sheet">
+          <figure class="frame"><div class="shot v916 has-play" style="--hue:#c98b4a"><div class="ph"></div><span class="play" aria-hidden="true"></span><span class="tag">Sample coming soon</span><span class="tc">TC 00:00:15:00 · 9:16</span></div>
+            <figcaption><strong>Listing reel</strong><span>Real estate · Instagram and TikTok</span></figcaption></figure>
+          <figure class="frame"><div class="shot v916 has-play" style="--hue:#9c6b4b"><div class="ph"></div><span class="play" aria-hidden="true"></span><span class="tag">Sample coming soon</span><span class="tc">TC 00:00:15:00 · 9:16</span></div>
+            <figcaption><strong>Café opening reel</strong><span>Coffee shop · social</span></figcaption></figure>
+          <figure class="frame"><div class="shot v169 has-play" style="--hue:#8fa7c4"><div class="ph"></div><span class="play" aria-hidden="true"></span><span class="tag">Sample coming soon</span><span class="tc">TC 00:01:00:00 · 16:9</span></div>
+            <figcaption><strong>Home walkthrough</strong><span>Real estate · listing page and YouTube</span></figcaption></figure>
+          <figure class="frame"><div class="shot v169 has-play" style="--hue:#6f9a8a"><div class="ph"></div><span class="play" aria-hidden="true"></span><span class="tag">Sample coming soon</span><span class="tc">TC 00:00:30:00 · 16:9</span></div>
+            <figcaption><strong>Gym promo</strong><span>Fitness centre · website and ads</span></figcaption></figure>
+        </div>
+      </div>
+
+      <div class="pkgs">
+        <div class="pkg">
+          <span class="mono for">Image package</span>
+          <h3>Photo set</h3>
+          <p>A matched set of promo images for your listing, menu, website or socials.</p>
+          <ul><li>8 to 20 images in one look</li><li>Sized for web, print and social</li><li>Two free samples before you decide</li></ul>
+        </div>
+        <div class="pkg">
+          <span class="mono for">Video package</span>
+          <h3>Social reel</h3>
+          <p>A vertical video made for Instagram, TikTok and Facebook.</p>
+          <ul><li>15 to 30 seconds, 9:16</li><li>Music and on-screen text</li><li>Watch the full cut free before you pay</li></ul>
+        </div>
+        <div class="pkg">
+          <span class="mono for">Video package</span>
+          <h3>Feature promo</h3>
+          <p>A longer piece for your website, a listing page or YouTube.</p>
+          <ul><li>30 to 60 seconds, 16:9</li><li>Includes a vertical cut-down</li><li>Watch the full cut free before you pay</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="offer">
+    <div class="wrap">
+      <div class="head">
+        <span class="mono">How it works</span>
+        <h2>See it first. Pay after.</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="num">1</span>
+          <h3>Free samples</h3>
+          <p>Tell us about your business. We send a few sample images made for you, at no cost and with no obligation.</p>
+        </div>
+        <div class="step">
+          <span class="num">2</span>
+          <h3>Free video preview</h3>
+          <p>Like the look? We make your full promo video and send it with our watermark, so you can watch the whole thing before spending anything.</p>
+        </div>
+        <div class="step">
+          <span class="num">3</span>
+          <h3>Name your price</h3>
+          <p>If you want it, you decide what it is worth. Once paid, we send the clean, full-resolution files for you to use anywhere.</p>
+        </div>
+      </div>
+      <div class="price-note">
+        <b>From $100 CAD</b>
+        <span class="mono">Projects start at $100 · you set the price above that</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="korri">
+    <div class="wrap korri">
+      <div class="copy">
+        <span class="mono">Original series · Adept Filmworks</span>
+        <h2><span class="series">Korri</span><br>a micro series</h2>
+        <p>Korri is our own short-form series, made in house by the same team that makes our client work. Episodes are short enough to watch in a coffee break.</p>
+        <p class="mono">Series details and trailer coming soon</p>
+      </div>
+      <div class="frame">
+        <div class="shot v169 has-play" style="--hue:#7f8fb8"><div class="ph"></div><span class="play" aria-hidden="true"></span><span class="tag">Trailer coming soon</span><span class="tc">KORRI · TRAILER · 16:9</span></div>
+        <ul class="episodes">
+          <li><span class="mono">EP 01</span><strong>Title to come</strong><span class="mono">Soon</span></li>
+          <li><span class="mono">EP 02</span><strong>Title to come</strong><span class="mono">Soon</span></li>
+          <li><span class="mono">EP 03</span><strong>Title to come</strong><span class="mono">Soon</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="wrap about">
+      <div class="copy">
+        <span class="mono">About</span>
+        <h2>A small studio for local business</h2>
+        <p>Adept Filmworks makes promo images and short videos for independent businesses that need good visuals without a full production budget. We start in the Lower Mainland and are expanding across British Columbia.</p>
+        <p>Our images and videos are made with AI tools, directed and finished by us. That keeps costs low and turnaround fast, and it means we can show you real samples of your own business before you commit to anything.</p>
+      </div>
+      <dl class="facts">
+        <div><dt class="mono">Who we serve</dt><dd>Realtors, bakeries, coffee shops, fitness centres and other local businesses</dd></div>
+        <div><dt class="mono">Service area</dt><dd>Lower Mainland, BC, expanding province-wide</dd></div>
+        <div><dt class="mono">Formats</dt><dd>Still images, 9:16 reels, 16:9 promos</dd></div>
+        <div><dt class="mono">Pricing</dt><dd>Free samples and preview, then name your price from $100 CAD</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap contact">
+      <span class="mono">Contact · Jeff Weber, Promotional Manager</span>
+      <h2>Ask for your free samples</h2>
+      <p>Email Jeff with your business name and what you would like to promote.</p>
+      <div class="email-row">
+        <a class="email" id="email" href="mailto:jeff@adeptfilmworks.com?subject=Free%20samples%20for%20my%20business">jeff@adeptfilmworks.com</a>
+        <button class="btn ghost copy-btn" id="copy-email" type="button">Copy</button>
+      </div>
+      <ul class="ask">
+        <li>Your business name and website or social link</li>
+        <li>What you want to promote: a listing, a product, a space, an event</li>
+        <li>Photos or video, or both</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap mono">
+    <span>© <span id="yr">2026</span> Adept Filmworks · Lower Mainland, British Columbia</span>
+    <span>Images and video made with AI tools</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (o) {
+        var on = o === t;
+        o.setAttribute('aria-selected', on ? 'true' : 'false');
+        document.getElementById(o.getAttribute('aria-controls')).hidden = !on;
+      });
+    });
+  });
+  var btn = document.getElementById('copy-email');
+  btn.addEventListener('click', function () {
+    var addr = 'jeff@adeptfilmworks.com';
+    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1800); };
+    var fallback = function () { var r = document.createRange(); r.selectNodeContents(document.getElementById('email')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected'; };
+    try { navigator.clipboard.writeText(addr).then(done, fallback); } catch (e) { fallback(); }
+  });
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
