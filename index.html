@@ -131,6 +131,8 @@ figcaption span { color: var(--muted); font-size: .9rem; }
 @media (max-width: 820px) { .korri { grid-template-columns: 1fr; gap: 28px; } }
 .korri .copy { display: grid; gap: 16px; min-width: 0; }
 .korri h2 .series { color: var(--tungsten); }
+.korri a.shot { text-decoration: none; }
+.korri a.shot:hover .play { border-color: var(--tungsten); }
 .episodes { display: grid; gap: 0; border-top: 1px solid var(--line); margin: 0; padding: 0; list-style: none; }
 .episodes li { display: grid; grid-template-columns: 4.5rem 1fr auto; gap: 12px; align-items: baseline; padding-block: 12px; border-bottom: 1px solid var(--line); }
 .episodes li strong { font-weight: 600; }
@@ -163,7 +165,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
         <span>Prod. Adept Filmworks</span>
         <span>Loc. Lower Mainland, BC</span>
         <span>Images &amp; short video</span>
-        <span>Home of the Korri micro series</span>
+        <span>Home of Korri, our anime micro series</span>
       </div>
       <h1>Your business,<br>shot like a <em>feature</em>.</h1>
       <p class="lede">We make promo images and short videos for local businesses: realtors, bakeries, coffee shops and gyms. You see free samples first. If you like the video, you pay what it is worth to you.</p>
@@ -278,16 +280,19 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
     <div class="wrap korri">
       <div class="copy">
         <span class="mono">Original series · Adept Filmworks</span>
-        <h2><span class="series">Korri</span><br>a micro series</h2>
-        <p>Korri is our own short-form series, made in house by the same team that makes our client work. Episodes are short enough to watch in a coffee break.</p>
-        <p class="mono">Series details and trailer coming soon</p>
+        <h2><span class="series">Korri</span><br>a comedy isekai</h2>
+        <p>Korri is a sharp-tongued, elf-eared troublemaker stuck in another world and trying to get home, while a mysterious Gamemaster keeps getting in the way. Anadriya and Koddi are along for the ride. It is our own anime micro series, inspired by '90s anime.</p>
+        <p class="mono">What the schnick?!</p>
+        <div class="cta-row">
+          <a class="btn primary" href="https://www.youtube.com/@KorriAnime" target="_blank" rel="noopener">Watch on YouTube</a>
+        </div>
       </div>
       <div class="frame">
-        <div class="shot v169 has-play" style="--hue:#7f8fb8"><div class="ph"></div><span class="play" aria-hidden="true"></span><span class="tag">Trailer coming soon</span><span class="tc">KORRI · TRAILER · 16:9</span></div>
+        <a class="shot v169 has-play" href="https://www.youtube.com/@KorriAnime" target="_blank" rel="noopener" style="--hue:#7f8fb8" aria-label="Watch Korri on YouTube"><div class="ph"></div><span class="play" aria-hidden="true"></span><span class="tag">@KorriAnime on YouTube</span><span class="tc">KORRI · ANIME · 16:9</span></a>
         <ul class="episodes">
-          <li><span class="mono">EP 01</span><strong>Title to come</strong><span class="mono">Soon</span></li>
-          <li><span class="mono">EP 02</span><strong>Title to come</strong><span class="mono">Soon</span></li>
-          <li><span class="mono">EP 03</span><strong>Title to come</strong><span class="mono">Soon</span></li>
+          <li><span class="mono">Shorts</span><strong>Quick gags and scenes</strong><span class="mono">Vertical</span></li>
+          <li><span class="mono">Cast</span><strong>Character moments</strong><span class="mono">Clips</span></li>
+          <li><span class="mono">Story</span><strong>Supernatural adventures</strong><span class="mono">Episodes</span></li>
         </ul>
       </div>
     </div>
