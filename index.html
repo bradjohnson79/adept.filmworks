@@ -133,8 +133,13 @@ figcaption span { color: var(--muted); font-size: .9rem; }
 .industry-head .for { color: var(--tungsten); }
 .industry-body { display: grid; grid-template-columns: 1fr 180px; gap: 16px; align-items: start; }
 .industry-images { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-@media (max-width: 760px) { .industry-body { grid-template-columns: 1fr; } .industry-images { grid-template-columns: repeat(2, minmax(0, 1fr)); } .industry-images .frame:nth-child(3) { display: none; } .industry-video { max-width: 220px; } }
+@media (max-width: 760px) { .industry-body { grid-template-columns: 1fr; } .industry-images { grid-template-columns: repeat(2, minmax(0, 1fr)); } .industry-images { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .industry-images figcaption { display: none; } .industry-video { max-width: 240px; } .re-videos { grid-template-columns: 1fr; } }
 .industry .shot .tag { font-size: .62rem; padding: 5px 8px; }
+.shot.s45 { aspect-ratio: 4 / 5; }
+.shot video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+.industry-images figcaption span { font-size: .8rem; }
+.re-videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.brand-note { color: var(--muted); }
 .industry .shot.has-play .tag { margin-top: 96px; }
 .shot .wm { position: absolute; top: 10px; right: 10px; font: 500 .58rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: color-mix(in srgb, var(--paper) 55%, transparent); }
 .more { margin-top: 18px; color: var(--muted); }
@@ -192,7 +197,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
         <span>Home of Korri, our anime micro series</span>
       </div>
       <h1>Your business,<br>shot like a <em>feature</em>.</h1>
-      <p class="lede">Ready-made promo image and video packages for local businesses: realtors, bakeries, fitness studios and car lots. Watch the full preview for free. If you want it, you pay what it is worth to you.</p>
+      <p class="lede">Ready-made promo image and video packages for local businesses: realtors, bakeries, coffee shops, gyms, car dealerships, wedding venues, travel agencies, retreats, spas and outdoor outfitters. Watch the full preview for free. If you want it, you pay what it is worth to you.</p>
       <div class="cta-row">
         <a class="btn primary" href="#work">See the packages</a>
         <a class="btn ghost" href="#contact">Contact Jeff</a>
@@ -205,55 +210,125 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
       <div class="head">
         <span class="mono">Sample packages</span>
         <h2>Pick your package</h2>
-        <p>Each package is a ready-made set of promo images and a short promo video for one kind of business. Browse the previews below. If one fits, we finish it for you in full quality.</p>
+        <p>Each package is a ready-made set of promo images and a short promo video for one kind of business. Every business name here is fictional. Browse the previews below, and if one fits, we deliver it in full quality.</p>
       </div>
       <div class="industries">
         <article class="industry" id="pkg-re">
           <header class="industry-head">
-            <span class="mono for">Package RE</span>
+            <span class="mono for">Package RE · The Alder House</span>
             <h3>Real estate</h3>
+            <p class="brand-note">A virtual tour of a fictional West Coast home, in two unhurried parts.</p>
           </header>
-          <div class="industry-body">
-            <div class="industry-images">
-              <figure class="frame"><div class="shot" style="--hue:#c98b4a"><div class="ph"></div><span class="tag">Sample coming soon</span><span class="tc">RE-01 · 4:3</span></div><figcaption><span>Twilight exterior</span></figcaption></figure><figure class="frame"><div class="shot" style="--hue:#c98b4a"><div class="ph"></div><span class="tag">Sample coming soon</span><span class="tc">RE-02 · 4:3</span></div><figcaption><span>Staged living room</span></figcaption></figure><figure class="frame"><div class="shot" style="--hue:#c98b4a"><div class="ph"></div><span class="tag">Sample coming soon</span><span class="tc">RE-03 · 4:3</span></div><figcaption><span>Neighbourhood and amenities</span></figcaption></figure>
-            </div>
-            <figure class="frame industry-video"><div class="shot v916 has-play" style="--hue:#c98b4a"><div class="ph"></div><span class="play" aria-hidden="true"></span><span class="tag">Preview coming soon</span><span class="tc">TC 00:00:30:00 · 9:16</span><span class="wm" aria-hidden="true">Adept Filmworks · Preview</span></div><figcaption><span>Listing reel</span></figcaption></figure>
+          <div class="re-videos">
+            <figure class="frame"><div class="shot v169 has-play" style="--hue:#c98b4a"><div class="ph"></div><span class="play" aria-hidden="true"></span><span class="tag">Video coming soon</span><span class="tc">16:9 · 720p preview</span></div><figcaption><strong>Part 1 · Ground floor</strong><span>30 s drone-style walkthrough</span></figcaption></figure><figure class="frame"><div class="shot v169 has-play" style="--hue:#c98b4a"><div class="ph"></div><span class="play" aria-hidden="true"></span><span class="tag">Video coming soon</span><span class="tc">16:9 · 720p preview</span></div><figcaption><strong>Part 2 · Upper floor</strong><span>30 s drone-style walkthrough</span></figcaption></figure>
           </div>
         </article>
         <article class="industry" id="pkg-bk">
           <header class="industry-head">
-            <span class="mono for">Package BK</span>
+            <span class="mono for">Package BK · Rainmill Bakehouse</span>
             <h3>Bakery</h3>
           </header>
           <div class="industry-body">
             <div class="industry-images">
-              <figure class="frame"><div class="shot" style="--hue:#d8a46a"><div class="ph"></div><span class="tag">Sample coming soon</span><span class="tc">BK-01 · 4:3</span></div><figcaption><span>Morning bake</span></figcaption></figure><figure class="frame"><div class="shot" style="--hue:#d8a46a"><div class="ph"></div><span class="tag">Sample coming soon</span><span class="tc">BK-02 · 4:3</span></div><figcaption><span>Counter and display</span></figcaption></figure><figure class="frame"><div class="shot" style="--hue:#d8a46a"><div class="ph"></div><span class="tag">Sample coming soon</span><span class="tc">BK-03 · 4:3</span></div><figcaption><span>Seasonal window</span></figcaption></figure>
+              <figure class="frame"><div class="shot s45"><img src="samples/bakery/bk-01-hero-sourdough.jpg" alt="Hero sourdough, Rainmill Bakehouse sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Hero sourdough</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/bakery/bk-02-croissant-cross-section.jpg" alt="Croissant cross section, Rainmill Bakehouse sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Croissant cross section</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/bakery/bk-03-oven-peel.jpg" alt="Oven peel, Rainmill Bakehouse sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Oven peel</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/bakery/bk-04-morning-display-case.jpg" alt="Morning display case, Rainmill Bakehouse sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Morning display case</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/bakery/bk-05-rainy-window-seat.jpg" alt="Rainy window seat, Rainmill Bakehouse sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Rainy window seat</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/bakery/bk-06-holiday-order-box.jpg" alt="Holiday order box, Rainmill Bakehouse sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Holiday order box</span></figcaption></figure>
             </div>
-            <figure class="frame industry-video"><div class="shot v916 has-play" style="--hue:#d8a46a"><div class="ph"></div><span class="play" aria-hidden="true"></span><span class="tag">Preview coming soon</span><span class="tc">TC 00:00:20:00 · 9:16</span><span class="wm" aria-hidden="true">Adept Filmworks · Preview</span></div><figcaption><span>Bakery promo</span></figcaption></figure>
+            <figure class="frame industry-video"><div class="shot v916 has-play" style="--hue:#d8a46a"><div class="ph"></div><span class="play" aria-hidden="true"></span><span class="tag">Video coming soon</span><span class="tc">9:16 · 720p preview</span></div><figcaption><span>Rainmill Bakehouse promo</span></figcaption></figure>
+          </div>
+        </article>
+        <article class="industry" id="pkg-cf">
+          <header class="industry-head">
+            <span class="mono for">Package CF · Sill &amp; Steam</span>
+            <h3>Coffee shop</h3>
+          </header>
+          <div class="industry-body">
+            <div class="industry-images">
+              <figure class="frame"><div class="shot s45"><img src="samples/coffee-shop/cf-01-latte-art-pour.jpg" alt="Latte art pour, Sill &amp; Steam sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Latte art pour</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/coffee-shop/cf-02-room-at-opening.jpg" alt="Room at opening, Sill &amp; Steam sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Room at opening</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/coffee-shop/cf-03-window-seat.jpg" alt="Window seat, Sill &amp; Steam sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Window seat</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/coffee-shop/cf-04-pourover-craft.jpg" alt="Pour-over craft, Sill &amp; Steam sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Pour-over craft</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/coffee-shop/cf-05-regulars-and-barista.jpg" alt="Regulars and barista, Sill &amp; Steam sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Regulars and barista</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/coffee-shop/cf-06-holiday-drink.jpg" alt="Holiday drink, Sill &amp; Steam sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Holiday drink</span></figcaption></figure>
+            </div>
+            <figure class="frame industry-video"><div class="shot v916 has-play" style="--hue:#9c6b4b"><div class="ph"></div><span class="play" aria-hidden="true"></span><span class="tag">Video coming soon</span><span class="tc">9:16 · 720p preview</span></div><figcaption><span>Sill &amp; Steam promo</span></figcaption></figure>
           </div>
         </article>
         <article class="industry" id="pkg-ft">
           <header class="industry-head">
-            <span class="mono for">Package FT</span>
+            <span class="mono for">Package FT · Kettle &amp; Cedar</span>
             <h3>Fitness studio</h3>
           </header>
           <div class="industry-body">
             <div class="industry-images">
-              <figure class="frame"><div class="shot" style="--hue:#6f9a8a"><div class="ph"></div><span class="tag">Sample coming soon</span><span class="tc">FT-01 · 4:3</span></div><figcaption><span>Training floor</span></figcaption></figure><figure class="frame"><div class="shot" style="--hue:#6f9a8a"><div class="ph"></div><span class="tag">Sample coming soon</span><span class="tc">FT-02 · 4:3</span></div><figcaption><span>Class in motion</span></figcaption></figure><figure class="frame"><div class="shot" style="--hue:#6f9a8a"><div class="ph"></div><span class="tag">Sample coming soon</span><span class="tc">FT-03 · 4:3</span></div><figcaption><span>Coach portrait</span></figcaption></figure>
+              <figure class="frame"><div class="shot s45"><img src="samples/fitness/fit-01-coach-and-member.jpg" alt="Coach and member, Kettle &amp; Cedar sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Coach and member</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/fitness/fit-02-studio-at-opening.jpg" alt="Studio at opening, Kettle &amp; Cedar sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Studio at opening</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/fitness/fit-03-group-class.jpg" alt="Group class, Kettle &amp; Cedar sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Group class</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/fitness/fit-04-chalk-and-grip.jpg" alt="Chalk and grip, Kettle &amp; Cedar sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Chalk and grip</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/fitness/fit-05-high-five.jpg" alt="High five, Kettle &amp; Cedar sample" loading="lazy" width="800" height="1000"></div><figcaption><span>High five</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/fitness/fit-06-recovery-stretch.jpg" alt="Recovery stretch, Kettle &amp; Cedar sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Recovery stretch</span></figcaption></figure>
             </div>
-            <figure class="frame industry-video"><div class="shot v916 has-play" style="--hue:#6f9a8a"><div class="ph"></div><span class="play" aria-hidden="true"></span><span class="tag">Preview coming soon</span><span class="tc">TC 00:00:30:00 · 9:16</span><span class="wm" aria-hidden="true">Adept Filmworks · Preview</span></div><figcaption><span>Studio promo</span></figcaption></figure>
+            <figure class="frame industry-video"><div class="shot v916 has-play" style="--hue:#6f9a8a"><div class="ph"></div><span class="play" aria-hidden="true"></span><span class="tag">Video coming soon</span><span class="tc">9:16 · 720p preview</span></div><figcaption><span>Kettle &amp; Cedar promo</span></figcaption></figure>
           </div>
         </article>
         <article class="industry" id="pkg-cl">
           <header class="industry-head">
-            <span class="mono for">Package CL</span>
-            <h3>Car lot</h3>
+            <span class="mono for">Package CL · Silverfir Motors</span>
+            <h3>Car dealership</h3>
           </header>
           <div class="industry-body">
             <div class="industry-images">
-              <figure class="frame"><div class="shot" style="--hue:#8fa7c4"><div class="ph"></div><span class="tag">Sample coming soon</span><span class="tc">CL-01 · 4:3</span></div><figcaption><span>Hero vehicle</span></figcaption></figure><figure class="frame"><div class="shot" style="--hue:#8fa7c4"><div class="ph"></div><span class="tag">Sample coming soon</span><span class="tc">CL-02 · 4:3</span></div><figcaption><span>Lot at golden hour</span></figcaption></figure><figure class="frame"><div class="shot" style="--hue:#8fa7c4"><div class="ph"></div><span class="tag">Sample coming soon</span><span class="tc">CL-03 · 4:3</span></div><figcaption><span>Showroom detail</span></figcaption></figure>
+              <figure class="frame"><div class="shot s45"><img src="samples/car-dealership/car-01-cover-twilight-showroom.jpg" alt="Cover twilight showroom, Silverfir Motors sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Cover twilight showroom</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/car-dealership/car-02-event-lot-lights-on.jpg" alt="Event lot lights on, Silverfir Motors sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Event lot lights on</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/car-dealership/car-03-coastal-drive.jpg" alt="Coastal drive, Silverfir Motors sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Coastal drive</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/car-dealership/car-04-trailhead-weekend.jpg" alt="Trailhead weekend, Silverfir Motors sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Trailhead weekend</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/car-dealership/car-05-key-handover.jpg" alt="Key handover, Silverfir Motors sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Key handover</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/car-dealership/car-06-service-bay.jpg" alt="Service bay, Silverfir Motors sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Service bay</span></figcaption></figure>
             </div>
-            <figure class="frame industry-video"><div class="shot v916 has-play" style="--hue:#8fa7c4"><div class="ph"></div><span class="play" aria-hidden="true"></span><span class="tag">Preview coming soon</span><span class="tc">TC 00:00:30:00 · 9:16</span><span class="wm" aria-hidden="true">Adept Filmworks · Preview</span></div><figcaption><span>Inventory promo</span></figcaption></figure>
+            <figure class="frame industry-video"><div class="shot v916 has-play" style="--hue:#8fa7c4"><div class="ph"></div><span class="play" aria-hidden="true"></span><span class="tag">Video coming soon</span><span class="tc">9:16 · 720p preview</span></div><figcaption><span>Silverfir Motors promo</span></figcaption></figure>
+          </div>
+        </article>
+        <article class="industry" id="pkg-ev">
+          <header class="industry-head">
+            <span class="mono for">Package EV · Eveningfern</span>
+            <h3>Weddings and events</h3>
+          </header>
+          <div class="industry-body">
+            <div class="industry-images">
+              <figure class="frame"><div class="shot s45"><img src="samples/weddings/ev-01-doorway-silhouette.jpg" alt="Doorway silhouette, Eveningfern sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Doorway silhouette</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/weddings/ev-02-reception-tables.jpg" alt="Reception tables, Eveningfern sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Reception tables</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/weddings/ev-03-rings-on-linen.jpg" alt="Rings on linen, Eveningfern sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Rings on linen</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/weddings/ev-04-florist-hands.jpg" alt="Florist hands, Eveningfern sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Florist hands</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/weddings/ev-05-toast.jpg" alt="Toast, Eveningfern sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Toast</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/weddings/ev-06-sparkler-sendoff.jpg" alt="Sparkler sendoff, Eveningfern sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Sparkler sendoff</span></figcaption></figure>
+            </div>
+            <figure class="frame industry-video"><div class="shot v916 has-play" style="--hue:#b58ba6"><div class="ph"></div><span class="play" aria-hidden="true"></span><span class="tag">Video coming soon</span><span class="tc">9:16 · 720p preview</span></div><figcaption><span>Eveningfern promo</span></figcaption></figure>
+          </div>
+        </article>
+        <article class="industry" id="pkg-tr">
+          <header class="industry-head">
+            <span class="mono for">Package TR · Wharf &amp; Fir</span>
+            <h3>Travel agency</h3>
+          </header>
+          <div class="industry-body">
+            <div class="industry-images">
+              <figure class="frame"><div class="shot s45"><img src="samples/travel/wf-01-beach-cove.jpg" alt="Beach cove, Wharf &amp; Fir sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Beach cove</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/travel/wf-02-travel-items.jpg" alt="Travel items, Wharf &amp; Fir sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Travel items</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/travel/wf-03-mountain-lake.jpg" alt="Mountain lake, Wharf &amp; Fir sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Mountain lake</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/travel/wf-04-cobblestone-lane.jpg" alt="Cobblestone lane, Wharf &amp; Fir sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Cobblestone lane</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/travel/wf-05-balcony-breakfast.jpg" alt="Balcony breakfast, Wharf &amp; Fir sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Balcony breakfast</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/travel/wf-06-agents-desk.jpg" alt="Agents desk, Wharf &amp; Fir sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Agents desk</span></figcaption></figure>
+            </div>
+            <figure class="frame industry-video"><div class="shot v916 has-play" style="--hue:#7fa3b8"><div class="ph"></div><span class="play" aria-hidden="true"></span><span class="tag">Video coming soon</span><span class="tc">9:16 · 720p preview</span></div><figcaption><span>Wharf &amp; Fir promo</span></figcaption></figure>
+          </div>
+        </article>
+        <article class="industry" id="pkg-rt">
+          <header class="industry-head">
+            <span class="mono for">Package RT · Foghearth Retreat</span>
+            <h3>Retreats</h3>
+          </header>
+          <div class="industry-body">
+            <div class="industry-images">
+              <figure class="frame"><div class="shot s45"><img src="samples/retreats/fh-01-yoga-room-dawn.jpg" alt="Yoga room dawn, Foghearth Retreat sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Yoga room dawn</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/retreats/fh-02-tea-on-deck.jpg" alt="Tea on deck, Foghearth Retreat sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Tea on deck</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/retreats/fh-03-journal-and-candle.jpg" alt="Journal and candle, Foghearth Retreat sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Journal and candle</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/retreats/fh-04-forest-trail.jpg" alt="Forest trail, Foghearth Retreat sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Forest trail</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/retreats/fh-05-shared-table.jpg" alt="Shared table, Foghearth Retreat sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Shared table</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/retreats/fh-06-sauna-cabin-dusk.jpg" alt="Sauna cabin dusk, Foghearth Retreat sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Sauna cabin dusk</span></figcaption></figure>
+            </div>
+            <figure class="frame industry-video"><div class="shot v916 has-play" style="--hue:#8a9a6f"><div class="ph"></div><span class="play" aria-hidden="true"></span><span class="tag">Video coming soon</span><span class="tc">9:16 · 720p preview</span></div><figcaption><span>Foghearth Retreat promo</span></figcaption></figure>
+          </div>
+        </article>
+        <article class="industry" id="pkg-sp">
+          <header class="industry-head">
+            <span class="mono for">Package SP · The Fern Baths</span>
+            <h3>Spa</h3>
+          </header>
+          <div class="industry-body">
+            <div class="industry-images">
+              <figure class="frame"><div class="shot s45"><img src="samples/spa/fb-01-prepared-room.jpg" alt="Prepared room, The Fern Baths sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Prepared room</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/spa/fb-02-bottles-and-stones.jpg" alt="Bottles and stones, The Fern Baths sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Bottles and stones</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/spa/fb-03-guest-tea.jpg" alt="Guest tea, The Fern Baths sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Guest tea</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/spa/fb-04-steam-door.jpg" alt="Steam door, The Fern Baths sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Steam door</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/spa/fb-05-hands-stones.jpg" alt="Hands stones, The Fern Baths sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Hands stones</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/spa/fb-06-gift-box.jpg" alt="Gift box, The Fern Baths sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Gift box</span></figcaption></figure>
+            </div>
+            <figure class="frame industry-video"><div class="shot v916 has-play" style="--hue:#a88f6c"><div class="ph"></div><span class="play" aria-hidden="true"></span><span class="tag">Video coming soon</span><span class="tc">9:16 · 720p preview</span></div><figcaption><span>The Fern Baths promo</span></figcaption></figure>
+          </div>
+        </article>
+        <article class="industry" id="pkg-ac">
+          <header class="industry-head">
+            <span class="mono for">Package AC · Quiet Current Co.</span>
+            <h3>Outdoor activities</h3>
+          </header>
+          <div class="industry-body">
+            <div class="industry-images">
+              <figure class="frame"><div class="shot s45"><img src="samples/activities/qc-01-kayaks-sunrise.jpg" alt="Kayaks sunrise, Quiet Current Co. sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Kayaks sunrise</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/activities/qc-02-boathouse-dock.jpg" alt="Boathouse dock, Quiet Current Co. sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Boathouse dock</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/activities/qc-03-fitting-pfd.jpg" alt="Fitting PFD, Quiet Current Co. sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Fitting PFD</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/activities/qc-04-snowshoe-trail.jpg" alt="Snowshoe trail, Quiet Current Co. sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Snowshoe trail</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/activities/qc-05-cocoa-viewpoint.jpg" alt="Cocoa viewpoint, Quiet Current Co. sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Cocoa viewpoint</span></figcaption></figure><figure class="frame"><div class="shot s45"><img src="samples/activities/qc-06-dock-highfive.jpg" alt="Dock high five, Quiet Current Co. sample" loading="lazy" width="800" height="1000"></div><figcaption><span>Dock high five</span></figcaption></figure>
+            </div>
+            <figure class="frame industry-video"><div class="shot v916 has-play" style="--hue:#6f8fa8"><div class="ph"></div><span class="play" aria-hidden="true"></span><span class="tag">Video coming soon</span><span class="tc">9:16 · 720p preview</span></div><figcaption><span>Quiet Current Co. promo</span></figcaption></figure>
           </div>
         </article>
       </div>
@@ -344,7 +419,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
         <p>Our images and videos are made with AI tools, directed and finished by us. That keeps costs low and lets us show you the finished work before you commit to anything.</p>
       </div>
       <dl class="facts">
-        <div><dt class="mono">Who we serve</dt><dd>Realtors, bakeries, fitness studios, car lots and other local businesses</dd></div>
+        <div><dt class="mono">Who we serve</dt><dd>Realtors, bakeries, coffee shops, fitness studios, car dealerships, wedding and event venues, travel agencies, retreats, spas and activity outfitters</dd></div>
         <div><dt class="mono">Service area</dt><dd>Lower Mainland, BC, expanding province-wide</dd></div>
         <div><dt class="mono">Formats</dt><dd>Images up to about 2K, promo video in 4K</dd></div>
         <div><dt class="mono">Pricing</dt><dd>Free watermarked preview, then name your price from $100 CAD</dd></div>
