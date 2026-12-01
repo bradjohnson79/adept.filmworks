@@ -152,6 +152,16 @@ figcaption span { color: var(--muted); font-size: .9rem; }
 .tier dt { color: var(--muted); }
 .tier dd { margin: 0; }
 
+/* Payment */
+.pay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.pay-card { border: 1px solid var(--line); background: var(--ink-2); padding: 24px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.pay-card .for { color: var(--tungsten); }
+.pay-card p { color: var(--muted); margin: 0; }
+.pay-card .btn { justify-self: start; margin-top: 6px; }
+.pay-card .btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+.pay-steps { margin: 26px 0 0; padding-left: 1.2rem; color: var(--muted); display: grid; gap: 6px; }
+.pay-steps b { color: var(--paper); font-weight: 600; }
+
 /* Korri */
 .korri { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: start; }
 @media (max-width: 820px) { .korri { grid-template-columns: 1fr; gap: 28px; } }
@@ -179,6 +189,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
       <ul>
         <li><a href="#work">Packages</a></li>
         <li class="opt"><a href="#offer">How it works</a></li>
+        <li><a href="#pay">Pay</a></li>
         <li><a href="#korri">Korri</a></li>
         <li class="opt"><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -377,13 +388,48 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
         <div class="step">
           <span class="num">3</span>
           <h3>Name your price</h3>
-          <p>Email Jeff with the package you want and what it is worth to you. Once paid, we send the clean files: 4K video and images at about 2K.</p>
+          <p>Email Jeff with the package you want and what it is worth to you. Then pay by card, PayPal or Interac e-Transfer, and we send the clean files: 4K video and images at about 2K.</p>
         </div>
       </div>
       <div class="price-note">
         <b>From $100 CAD</b>
         <span class="mono">Projects start at $100 · you set the price above that</span>
       </div>
+    </div>
+  </section>
+
+  <section class="block" id="pay">
+    <div class="wrap">
+      <div class="head">
+        <span class="mono">Payment</span>
+        <h2>Pay your way</h2>
+        <p>Once you and Jeff have agreed on the package and the price (from $100 CAD), pay with whichever option suits you. All prices are in Canadian dollars.</p>
+      </div>
+      <div class="pay-grid">
+        <div class="pay-card">
+          <span class="mono for">Card · Stripe</span>
+          <h3>Credit or debit card</h3>
+          <p>Secure checkout through Stripe. Enter the amount you agreed with Jeff.</p>
+          <a class="btn primary pay-link" data-pay="stripe" href="#pay" aria-disabled="true" target="_blank" rel="noopener">Pay by card</a>
+        </div>
+        <div class="pay-card">
+          <span class="mono for">PayPal</span>
+          <h3>PayPal</h3>
+          <p>Pay from your PayPal balance or a linked card. Enter the amount you agreed with Jeff.</p>
+          <a class="btn primary pay-link" data-pay="paypal" href="#pay" aria-disabled="true" target="_blank" rel="noopener">Pay with PayPal</a>
+        </div>
+        <div class="pay-card">
+          <span class="mono for">Interac e-Transfer</span>
+          <h3>Interac e-Transfer</h3>
+          <p>Email Jeff and he will reply with the e-Transfer details for your package.</p>
+          <a class="btn primary" href="mailto:jeff@adeptfilmworks.com?subject=Interac%20e-Transfer%20payment%20request">Request e-Transfer details</a>
+        </div>
+      </div>
+      <ol class="pay-steps">
+        <li><b>Agree on the price</b> with Jeff by email first.</li>
+        <li><b>Pay</b> by card, PayPal or e-Transfer, and include your business name.</li>
+        <li><b>Get your files:</b> we send the unwatermarked 4K video and full-size images once payment arrives.</li>
+      </ol>
     </div>
   </section>
 
@@ -470,6 +516,13 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
     var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1800); };
     var fallback = function () { var r = document.createRange(); r.selectNodeContents(document.getElementById('email')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected'; };
     try { navigator.clipboard.writeText(addr).then(done, fallback); } catch (e) { fallback(); }
+  });
+  // Payment links: paste the Stripe Payment Link and PayPal link here.
+  var PAY = { stripe: '', paypal: '' };
+  document.querySelectorAll('.pay-link').forEach(function (a) {
+    var url = PAY[a.getAttribute('data-pay')];
+    if (url) { a.href = url; a.removeAttribute('aria-disabled'); }
+    else { a.textContent = a.textContent + ' (coming soon)'; a.removeAttribute('target'); }
   });
   document.getElementById('yr').textContent = new Date().getFullYear();
 })();
