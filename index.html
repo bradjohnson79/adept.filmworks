@@ -422,7 +422,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
           <span class="mono for">Interac e-Transfer</span>
           <h3>Interac e-Transfer</h3>
           <p>Email Jeff and he will reply with the e-Transfer details for your package.</p>
-          <a class="btn primary" href="mailto:jeff@adeptfilmworks.com?subject=Interac%20e-Transfer%20payment%20request">Request e-Transfer details</a>
+          <a class="btn primary" href="mailto:jeff.weber@adeptfilmworks.com?subject=Interac%20e-Transfer%20payment%20request">Request e-Transfer details</a>
         </div>
       </div>
       <ol class="pay-steps">
@@ -479,7 +479,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
       <h2>Want a package?</h2>
       <p>Email Jeff with your business name and the package you are interested in.</p>
       <div class="email-row">
-        <a class="email" id="email" href="mailto:jeff@adeptfilmworks.com?subject=Adept%20Filmworks%20package%20enquiry">jeff@adeptfilmworks.com</a>
+        <a class="email" id="email" href="mailto:jeff.weber@adeptfilmworks.com?subject=Adept%20Filmworks%20package%20enquiry">jeff.weber@adeptfilmworks.com</a>
         <button class="btn ghost copy-btn" id="copy-email" type="button">Copy</button>
       </div>
       <ul class="ask">
@@ -512,7 +512,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
   });
   var btn = document.getElementById('copy-email');
   btn.addEventListener('click', function () {
-    var addr = 'jeff@adeptfilmworks.com';
+    var addr = 'jeff.weber@adeptfilmworks.com';
     var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1800); };
     var fallback = function () { var r = document.createRange(); r.selectNodeContents(document.getElementById('email')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected'; };
     try { navigator.clipboard.writeText(addr).then(done, fallback); } catch (e) { fallback(); }
