@@ -518,7 +518,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
     try { navigator.clipboard.writeText(addr).then(done, fallback); } catch (e) { fallback(); }
   });
   // Payment links: paste the Stripe Payment Link and PayPal link here.
-  var PAY = { stripe: 'https://buy.stripe.com/7sY8wO1xOcKObK50xXgrS01', paypal: '' };
+  var PAY = { stripe: 'https://buy.stripe.com/7sY8wO1xOcKObK50xXgrS01', paypal: 'https://www.paypal.com/ncp/payment/ZXSNNSSFLQ5BL' };
   document.querySelectorAll('.pay-link').forEach(function (a) {
     var url = PAY[a.getAttribute('data-pay')];
     if (url) { a.href = url; a.removeAttribute('aria-disabled'); }
