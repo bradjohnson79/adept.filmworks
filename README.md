@@ -4,13 +4,16 @@ Portfolio site for adeptfilmworks.com: AI-made promo images and short videos for
 
 Static site, a single `index.html` with no build step. Vercel deploys it from `main`.
 
-## Visitor analytics
+## Visit log
 
-Vercel Web Analytics runs on the `adept-filmworks` project (Analytics tab in the Vercel dashboard). It is cookieless, so no consent banner is needed. The script loads at the end of `<head>` in `index.html` from `/_vercel/insights/script.js`.
+The site logs page views and "interest" clicks (email address, Copy, payment buttons) to the Adept hub with a small beacon (`https://adept-hub-anoint.vercel.app/api/visit`). Brad and Claude read them at https://adept-hub-anoint.vercel.app/visits. It is first-party and free: no cookies, and no IP addresses are stored.
 
-The Pro plan's Web Analytics has no UTM reports unless the paid Plus add-on is on, so lead tracking uses custom events instead:
+Outreach links carry a lead code so visits from leads can be told apart:
 
-- Outreach links carry `?ref=<lead-code>&c=<industry>`, for example `https://adeptfilmworks.com/?ref=bk-0412&c=bakery#pkg-bk`. A visit with `ref` logs a `lead_visit` event with `ref` and `campaign`.
-- Clicks on the email address, Copy, and the payment buttons log an `interest` event with `action` and `ref`.
+```
+https://adeptfilmworks.com/?ref=<lead-code>&c=<industry>#pkg-re
+```
 
-`<lead-code>` is a short code per business (no names or emails), kept in the outreach log so a visit can be matched to a lead. `utm_content` and `utm_campaign` also work as fallbacks.
+`<lead-code>` is a short code per business (no names or emails), kept in the outreach log. `<industry>` is a slug such as `real-estate`, `bakery` or `fitness`. The code is remembered for the rest of the browser session.
+
+Open the site once with `?me=1` to stop logging your own visits on that browser (`?me=0` undoes it).
