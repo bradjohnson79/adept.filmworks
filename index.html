@@ -182,7 +182,19 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
 </style>
 <!-- Vercel Web Analytics: cookieless page views, countries, referrers and utm_* tags from outreach links. -->
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script>
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+// Outreach links carry ?ref=<lead-code>&c=<industry>. Log one "lead_visit" event per page load so
+// visits from leads show up under Events (UTM reports need a paid add-on on our plan; events don't).
+(function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    var ref = (q.get('ref') || q.get('utm_content') || '').slice(0, 60);
+    var c = (q.get('c') || q.get('utm_campaign') || '').slice(0, 60);
+    if (ref) window.va('event', { name: 'lead_visit', data: { ref: ref, campaign: c || 'none' } });
+  } catch (e) {}
+})();
+</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -533,6 +545,18 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
     else { a.textContent = a.textContent + ' (coming soon)'; a.removeAttribute('target'); }
   });
   document.getElementById('yr').textContent = new Date().getFullYear();
+  // Interest signals: email, payment and copy-address clicks become an "interest" event (with the lead's ref, if any).
+  var REF = (new URLSearchParams(location.search).get('ref') || 'none').slice(0, 60);
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('a, button');
+    if (!el || !window.va) return;
+    var href = el.getAttribute('href') || '';
+    var kind = el.id === 'copy-email' ? 'copy_email'
+      : href.indexOf('mailto:') === 0 ? 'email'
+      : el.classList.contains('pay-link') ? 'pay_' + el.getAttribute('data-pay')
+      : '';
+    if (kind) window.va('event', { name: 'interest', data: { action: kind, ref: REF } });
+  });
 })();
 </script>
 </body>
