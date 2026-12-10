@@ -147,6 +147,12 @@ figcaption span { color: var(--muted); font-size: .9rem; }
 .industry .shot.has-play .tag { margin-top: 96px; }
 .shot .wm { position: absolute; top: 10px; right: 10px; font: 500 .58rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: color-mix(in srgb, var(--paper) 55%, transparent); }
 .more { margin-top: 18px; color: var(--muted); }
+.reels { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(170px, 210px); gap: 14px; overflow-x: auto; padding-bottom: 10px; margin-top: 34px; scroll-snap-type: x mandatory; }
+.reels .frame { scroll-snap-align: start; }
+.reels figcaption span { font-size: .8rem; }
+.kit { margin-top: 34px; background: var(--ink-2); border: 1px solid var(--line); padding: 24px; display: grid; gap: 12px; }
+.kit .for { color: var(--tungsten); }
+.kit ul { margin: 0; padding-left: 18px; color: var(--muted); display: grid; gap: 4px; }
 .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 40px; }
 .tier { border: 1px solid var(--line); padding: 24px; display: grid; gap: 12px; align-content: start; min-width: 0; }
 .tier.full { border-color: var(--tungsten-dim); background: var(--ink-2); }
@@ -192,6 +198,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
     <nav aria-label="Main">
       <ul>
         <li><a href="#work">Packages</a></li>
+        <li class="opt"><a href="#reels">Reels</a></li>
         <li class="opt"><a href="#offer">How it works</a></li>
         <li><a href="#pay">Pay</a></li>
         <li><a href="#korri">Korri</a></li>
@@ -368,6 +375,29 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: 
             <div><dt>Cost</dt><dd>Name your price, from $100 CAD</dd></div>
           </dl>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="reels">
+    <div class="wrap">
+      <div class="head">
+        <span class="mono">Made for Reels</span>
+        <h2>Every package, ready to post</h2>
+        <p>Each package also comes as a vertical 9:16 cut for Instagram Reels, TikTok and YouTube Shorts, with titles kept clear of the on-screen buttons. These are watermarked 720p previews; your version comes clean, in full quality.</p>
+      </div>
+      <div class="reels">
+        <figure class="frame"><div class="shot v916"><video src="samples/reels/rainmill-bakery-reel.mp4" poster="samples/reels/rainmill-bakery-reel-poster.jpg" controls playsinline preload="none"></video></div><figcaption><span>Rainmill Bakehouse · bakery</span></figcaption></figure><figure class="frame"><div class="shot v916"><video src="samples/reels/sill-and-steam-coffee-reel.mp4" poster="samples/reels/sill-and-steam-coffee-reel-poster.jpg" controls playsinline preload="none"></video></div><figcaption><span>Sill &amp; Steam · coffee shop</span></figcaption></figure><figure class="frame"><div class="shot v916"><video src="samples/reels/kettle-cedar-fitness-reel.mp4" poster="samples/reels/kettle-cedar-fitness-reel-poster.jpg" controls playsinline preload="none"></video></div><figcaption><span>Kettle &amp; Cedar · fitness</span></figcaption></figure><figure class="frame"><div class="shot v916"><video src="samples/reels/silverfir-motors-reel.mp4" poster="samples/reels/silverfir-motors-reel-poster.jpg" controls playsinline preload="none"></video></div><figcaption><span>Silverfir Motors · car dealer</span></figcaption></figure><figure class="frame"><div class="shot v916"><video src="samples/reels/eveningfern-wedding-reel.mp4" poster="samples/reels/eveningfern-wedding-reel-poster.jpg" controls playsinline preload="none"></video></div><figcaption><span>Eveningfern · weddings</span></figcaption></figure><figure class="frame"><div class="shot v916"><video src="samples/reels/wayfarer-kyoto-reel.mp4" poster="samples/reels/wayfarer-kyoto-reel-poster.jpg" controls playsinline preload="none"></video></div><figcaption><span>Wayfarer · Kyoto guide</span></figcaption></figure><figure class="frame"><div class="shot v916"><video src="samples/reels/wayfarer-banff-reel.mp4" poster="samples/reels/wayfarer-banff-reel-poster.jpg" controls playsinline preload="none"></video></div><figcaption><span>Wayfarer · Banff guide</span></figcaption></figure><figure class="frame"><div class="shot v916"><video src="samples/reels/driftwood-hollow-retreat-reel.mp4" poster="samples/reels/driftwood-hollow-retreat-reel-poster.jpg" controls playsinline preload="none"></video></div><figcaption><span>Driftwood Hollow · retreats</span></figcaption></figure><figure class="frame"><div class="shot v916"><video src="samples/reels/fernbrook-spa-reel.mp4" poster="samples/reels/fernbrook-spa-reel-poster.jpg" controls playsinline preload="none"></video></div><figcaption><span>Fernbrook Spa · spa</span></figcaption></figure><figure class="frame"><div class="shot v916"><video src="samples/reels/quarry-creek-outdoors-reel.mp4" poster="samples/reels/quarry-creek-outdoors-reel-poster.jpg" controls playsinline preload="none"></video></div><figcaption><span>Quarry Creek · outdoors</span></figcaption></figure>
+      </div>
+      <div class="kit">
+        <span class="mono for">Monthly content kit</span>
+        <h3>Fresh posts every month, made for your business</h3>
+        <ul>
+          <li>4 vertical Reels with music, titles and your name on the end card</li>
+          <li>10 images, sized for your feed and Stories</li>
+          <li>A caption for every post and a simple posting calendar</li>
+        </ul>
+        <p>Tell us what is happening next month (a new menu, a listing, a sale or an event) and we make the month's posts around it. <a href="#contact">Ask Jeff about the kit</a>.</p>
       </div>
     </div>
   </section>
